@@ -34,6 +34,8 @@ export default defineConfig({
     env: {
       EXPO_PUBLIC_SUPABASE_URL: '',
       EXPO_PUBLIC_SUPABASE_ANON_KEY: '',
+      // The journeys cover Apple/Google sign-in against the fixture backend.
+      EXPO_PUBLIC_OAUTH: 'on',
       EXPO_NO_TELEMETRY: '1',
     },
   },

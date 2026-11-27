@@ -136,3 +136,10 @@ Builds carry `EXPO_PUBLIC_REVIEW_EMAIL` from EAS. Put both in App Store Connect 
 Information and in Play Console → App access. To rotate the code, change the file, re-run the
 secrets command; no new build needed. Wrong codes are capped at 10 an hour per network
 address and 100 an hour overall.
+
+## Apple and Google sign-in (before App Store review)
+Builds show both buttons disabled with “coming soon” until `EXPO_PUBLIC_OAUTH=on` is set in EAS.
+Placeholder features get apps rejected (guideline 2.1), so before submitting for App Store review:
+set up both providers in Supabase (Google OAuth web client; Apple Services ID + .p8 key, whose
+secret expires every 6 months), set `EXPO_PUBLIC_OAUTH=on` for preview and production, rebuild.
+Both or neither: offering Google requires offering Apple (guideline 4.8).

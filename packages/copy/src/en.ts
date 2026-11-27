@@ -285,6 +285,7 @@ export const en = {
     createLead: 'So hosts know you’re coming and you get reminders. No password needed.',
     apple: 'Continue with Apple',
     google: 'Continue with Google',
+    oauthSoon: 'Apple and Google sign-in are coming soon. Use your email for now.',
     oauthFailed: 'Couldn’t sign you in. Check your connection and try again.',
     orEmail: 'or with email',
     email: 'Email',

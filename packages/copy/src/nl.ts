@@ -290,6 +290,7 @@ export const nl: Catalog = {
     createLead: 'Zo weten hosts dat je komt en krijg je herinneringen. Geen wachtwoord nodig.',
     apple: 'Doorgaan met Apple',
     google: 'Doorgaan met Google',
+    oauthSoon: 'Inloggen met Apple en Google komt binnenkort. Gebruik voorlopig je e-mail.',
     oauthFailed: 'Inloggen is mislukt. Controleer je verbinding en probeer opnieuw.',
     orEmail: 'of met e-mail',
     email: 'E-mail',

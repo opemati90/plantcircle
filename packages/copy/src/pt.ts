@@ -292,6 +292,7 @@ export const pt: Catalog = {
       'Assim os anfitriões sabem que vais e recebes lembretes. Não é preciso palavra-passe.',
     apple: 'Continuar com a Apple',
     google: 'Continuar com o Google',
+    oauthSoon: 'O acesso com Apple e Google chega em breve. Por agora, usa o teu email.',
     oauthFailed: 'Não foi possível iniciar sessão. Verifica a ligação e tenta de novo.',
     orEmail: 'ou com email',
     email: 'Email',

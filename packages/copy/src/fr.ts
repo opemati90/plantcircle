@@ -300,6 +300,7 @@ export const fr: Catalog = {
       'Pour que les hôtes sachent que tu viens et que tu reçoives des rappels. Pas besoin de mot de passe.',
     apple: 'Continuer avec Apple',
     google: 'Continuer avec Google',
+    oauthSoon: 'La connexion avec Apple et Google arrive bientôt. En attendant, utilise ton e-mail.',
     oauthFailed: 'Impossible de te connecter. Vérifie ta connexion et réessaie.',
     orEmail: 'ou avec un email',
     email: 'Email',

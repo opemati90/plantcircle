@@ -294,6 +294,7 @@ export const de: Catalog = {
       'Damit Gastgeber:innen wissen, dass du kommst, und du Erinnerungen bekommst. Ganz ohne Passwort.',
     apple: 'Weiter mit Apple',
     google: 'Weiter mit Google',
+    oauthSoon: 'Anmelden mit Apple und Google kommt bald. Nutz so lange deine E-Mail.',
     oauthFailed:
       'Die Anmeldung hat nicht geklappt. Prüf deine Verbindung und versuch es noch mal.',
     orEmail: 'oder mit E-Mail',

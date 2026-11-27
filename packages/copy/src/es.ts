@@ -291,6 +291,7 @@ export const es: Catalog = {
       'Así los anfitriones saben que vas y recibes recordatorios. No necesitas contraseña.',
     apple: 'Continuar con Apple',
     google: 'Continuar con Google',
+    oauthSoon: 'El acceso con Apple y Google llegará pronto. De momento, usa tu correo.',
     oauthFailed: 'No se pudo iniciar sesión. Revisa tu conexión e inténtalo de nuevo.',
     orEmail: 'o con correo',
     email: 'Correo',

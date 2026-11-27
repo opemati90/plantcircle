@@ -291,6 +291,7 @@ export const it: Catalog = {
       'Così gli organizzatori sanno che vieni e ricevi promemoria. Nessuna password necessaria.',
     apple: 'Continua con Apple',
     google: 'Continua con Google',
+    oauthSoon: 'L’accesso con Apple e Google arriva presto. Per ora usa la tua email.',
     oauthFailed: 'Impossibile accedere. Controlla la connessione e riprova.',
     orEmail: 'o con l’email',
     email: 'Email',

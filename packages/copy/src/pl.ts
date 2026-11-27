@@ -313,6 +313,7 @@ export const pl: Catalog = {
       'Dzięki temu gospodarze wiedzą, że przyjdziesz, i dostajesz przypomnienia. Nie potrzeba hasła.',
     apple: 'Kontynuuj z Apple',
     google: 'Kontynuuj z Google',
+    oauthSoon: 'Logowanie przez Apple i Google już wkrótce. Na razie użyj swojego e-maila.',
     oauthFailed: 'Nie udało się zalogować. Sprawdź połączenie i spróbuj ponownie.',
     orEmail: 'albo z e-mailem',
     email: 'E-mail',

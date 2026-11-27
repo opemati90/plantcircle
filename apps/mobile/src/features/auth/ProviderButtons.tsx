@@ -17,6 +17,13 @@ interface Props {
   gap?: number;
 }
 
+/**
+ * Apple and Google sign-in switch on with EXPO_PUBLIC_OAUTH=on, once both providers are set up
+ * in Supabase. Until then the buttons show as coming soon. They must work, or be removed,
+ * before App Store review (guideline 2.1): placeholder features get apps rejected.
+ */
+const OAUTH_ON = process.env.EXPO_PUBLIC_OAUTH === 'on';
+
 /** "Continue with Apple / Google". */
 export function ProviderButtons({ onSignedIn, gap = 10, adult }: Props) {
   const [ownAdult, setOwnAdult] = useState(false);
@@ -29,6 +36,24 @@ export function ProviderButtons({ onSignedIn, gap = 10, adult }: Props) {
   });
   // Backing out of the provider sheet is a choice, not an error.
   const failed = signIn.isError && errorCode(signIn.error) !== 'cancelled';
+
+  if (!OAUTH_ON) {
+    return (
+      <View style={{ gap }}>
+        <Button label={t('auth.apple')} icon={<AppleIcon />} disabled onPress={() => undefined} />
+        <Button
+          variant="outline"
+          label={t('auth.google')}
+          icon={<GoogleIcon />}
+          disabled
+          onPress={() => undefined}
+        />
+        <Text maxFontSizeMultiplier={2.0} style={styles.soon}>
+          {t('auth.oauthSoon')}
+        </Text>
+      </View>
+    );
+  }
 
   return (
     <View style={{ gap }}>
@@ -61,4 +86,5 @@ export function ProviderButtons({ onSignedIn, gap = 10, adult }: Props) {
 
 const styles = StyleSheet.create({
   error: type(15, 'regular', { color: color.danger, leading: 1.4 }),
+  soon: type(15, 'regular', { color: color.secondary, leading: 1.4 }),
 });
