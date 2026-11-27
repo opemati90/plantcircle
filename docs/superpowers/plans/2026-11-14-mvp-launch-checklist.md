@@ -127,3 +127,12 @@ every level), so no order or order notice can exist. Switching them back on:
   recipes, Plans hosted, upvotes and Plans together. Never diet, goals, location or contact.
 - Someone hidden from People becomes visible to you only while they have a pending connection
   or message request to you.
+
+## App Review sign-in (added 2026-11-27)
+Reviewers can't receive the emailed code. The review account is `review@plantcircle.app`; its
+6-digit code is in `apps/mobile/.env.review` (git-ignored) and in the Supabase secrets
+`REVIEW_EMAIL` / `REVIEW_CODE` (`supabase secrets set --env-file apps/mobile/.env.review`).
+Builds carry `EXPO_PUBLIC_REVIEW_EMAIL` from EAS. Put both in App Store Connect → App Review
+Information and in Play Console → App access. To rotate the code, change the file, re-run the
+secrets command; no new build needed. Wrong codes are capped at 10 an hour per network
+address and 100 an hour overall.

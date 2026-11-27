@@ -27,7 +27,7 @@ export async function loadBackend(): Promise<Backend> {
   const { url, anonKey } = env.data;
   if (url && anonKey) {
     const { createSupabaseBackend } = await import('./supabase/supabaseBackend');
-    return createSupabaseBackend(url, anonKey);
+    return createSupabaseBackend(url, anonKey, readEnv(process.env.EXPO_PUBLIC_REVIEW_EMAIL));
   }
   if (__DEV__) {
     const { createFixtureBackend } = await import('./fixtures/fixtureBackend');

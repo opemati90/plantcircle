@@ -145,7 +145,7 @@ async function invokeFunction(
   return data;
 }
 
-/** The web-rsvp function's error words, as the app names them. */
+/** The web-rsvp and review-login functions' error words, as the app names them. */
 const WEB_RSVP_ERRORS: Record<string, BackendErrorCode> = {
   invalid_email: 'invalid_input',
   invalid_name: 'invalid_input',
@@ -153,6 +153,7 @@ const WEB_RSVP_ERRORS: Record<string, BackendErrorCode> = {
   not_authenticated: 'not_authenticated',
   age_required: 'age_required',
   rate_limited: 'rate_limited',
+  invalid_code: 'invalid_code',
   not_found: 'not_found',
   plan_ended: 'plan_ended',
   host: 'invalid_input',
@@ -226,7 +227,18 @@ const myPlanRowSchema = z.object({
 /** Comments per page on a post. */
 const COMMENT_PAGE = 50;
 
-export function createSupabaseBackend(url: string, anonKey: string): Backend {
+/**
+ * `reviewEmail` is the App Store / Play review account (EXPO_PUBLIC_REVIEW_EMAIL). Reviewers
+ * can't receive the emailed code, so for that one address no email is sent and the code is
+ * checked by the review-login function against a secret on the server instead.
+ */
+export function createSupabaseBackend(
+  url: string,
+  anonKey: string,
+  reviewEmail?: string,
+): Backend {
+  const isReview = (email: string) =>
+    !!reviewEmail && email.trim().toLowerCase() === reviewEmail.trim().toLowerCase();
   const client = createClient(url, anonKey, {
     auth: {
       flowType: 'pkce',
@@ -380,6 +392,7 @@ export function createSupabaseBackend(url: string, anonKey: string): Backend {
     },
 
     async requestEmailCode(email) {
+      if (isReview(email)) return;
       const { error } = await client.auth.signInWithOtp({
         email,
         options: { shouldCreateUser: true },
@@ -388,6 +401,18 @@ export function createSupabaseBackend(url: string, anonKey: string): Backend {
     },
 
     async verifyEmailCode(email, code) {
+      if (isReview(email)) {
+        const data = (await invokeFunction(client, 'review-login', { email, code })) as {
+          token_hash?: unknown;
+        };
+        if (typeof data.token_hash !== 'string') throw new BackendError('invalid_code');
+        const review = await client.auth.verifyOtp({
+          token_hash: data.token_hash,
+          type: 'magiclink',
+        });
+        if (review.error) throw toBackendError(review.error);
+        return;
+      }
       const { error } = await client.auth.verifyOtp({ email, token: code, type: 'email' });
       if (!error) return;
       const mapped = toBackendError(error);
