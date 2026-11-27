@@ -3,6 +3,7 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { AppState, Platform } from 'react-native';
 import { z } from 'zod';
+import { currentLanguage } from '../../i18n';
 import { sessionStorage } from '../../storage';
 import { BackendError, type Backend, type BackendErrorCode } from '../backend';
 import { toBackendError, type ErrorLike } from './errors';
@@ -395,7 +396,8 @@ export function createSupabaseBackend(
       if (isReview(email)) return;
       const { error } = await client.auth.signInWithOtp({
         email,
-        options: { shouldCreateUser: true },
+        // The language rides along so a first sign-in code arrives in it (functions/auth-email).
+        options: { shouldCreateUser: true, data: { locale: currentLanguage() } },
       });
       if (error) throw toBackendError(error);
     },
