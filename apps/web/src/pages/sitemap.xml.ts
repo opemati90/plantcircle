@@ -11,6 +11,7 @@ const pages = [
   ['/privacy', '0.3'],
   ['/terms', '0.3'],
   ['/community-guidelines', '0.4'],
+  ['/accessibility', '0.3'],
   ['/imprint', '0.2'],
 ];
 

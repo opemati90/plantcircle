@@ -43,6 +43,7 @@ export const footer = [
       { href: '/privacy', label: 'Privacy' },
       { href: '/terms', label: 'Terms' },
       { href: '/community-guidelines', label: 'Community guidelines' },
+      { href: '/accessibility', label: 'Accessibility' },
       { href: '/imprint', label: 'Imprint' },
     ],
   },
