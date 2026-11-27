@@ -90,6 +90,14 @@ Deno.serve(async (req) => {
       text: email.text,
     }),
   });
-  if (!sent.ok) return fail(502, `email provider refused: ${String(sent.status)}`);
+  if (!sent.ok) {
+    // Resend's own reason (never the key), so a refused send can be fixed without guessing.
+    const reason = await sent
+      .json()
+      .then((j: { name?: string; message?: string }) => `${j.name ?? ''} ${j.message ?? ''}`.trim())
+      .catch(() => '');
+    console.error('resend refused', sent.status, reason);
+    return fail(422, `email provider refused (${String(sent.status)}): ${reason}`.slice(0, 300));
+  }
   return new Response('{}', { headers: { 'content-type': 'application/json' } });
 });
