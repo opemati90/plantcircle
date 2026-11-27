@@ -10,7 +10,13 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "app.plantcircle.mobile",
-      "usesAppleSignIn": false
+      "usesAppleSignIn": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "app.plantcircle.mobile",
@@ -56,6 +62,7 @@
       "eas": {
         "projectId": "cc817915-a28b-4a91-92ba-dc7e6434ffa2"
       }
-    }
+    },
+    "owner": "opemati1521"
   }
 }

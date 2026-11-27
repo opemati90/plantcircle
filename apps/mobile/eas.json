@@ -7,21 +7,39 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "ios": { "simulator": true },
-      "env": { "APP_ENV": "development" }
+      "ios": {
+        "simulator": true
+      },
+      "env": {
+        "APP_ENV": "development"
+      }
     },
     "preview": {
       "distribution": "internal",
-      "channel": "preview",
-      "env": { "APP_ENV": "staging" }
+      "env": {
+        "APP_ENV": "staging"
+      },
+      "environment": "preview"
     },
     "production": {
       "autoIncrement": true,
-      "channel": "production",
-      "env": { "APP_ENV": "production" }
+      "env": {
+        "APP_ENV": "production"
+      },
+      "environment": "production"
+    },
+    "testflight": {
+      "extends": "production",
+      "environment": "preview",
+      "env": {
+        "APP_ENV": "staging"
+      }
     }
   },
   "submit": {
-    "production": {}
+    "production": {},
+    "testflight": {
+      "ios": {}
+    }
   }
 }
