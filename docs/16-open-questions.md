@@ -21,3 +21,6 @@
 
 ## Placeholders in designs
 `[N]` member/attendance counts · `[case ID]` · `[request ID]` · `[Supplier]` / `[Farm]` names · `[date]` in accessibility statement · `€[N]` Partner price · sample names and numbers (Ama, Jonas, Mia, Lena, 68/100 kg, €18 tickets, 420 Seeds) are seed/demo data.
+
+## Marketing website placeholders (`apps/web`)
+`hello@`, `privacy@` and `safety@plantcircle.app` mailboxes (domain not live yet) · App Store and Google Play links (`apps/web/src/data/site.ts`, null until live; the download page shows “Coming soon”) · legal pages (privacy, terms, community guidelines, imprint) are drafts with `[company name]`, `[address]`, `[email provider]`, `[period]`, `[date]` and the liability section to be written with counsel · PP Neue Montreal is a commercial font: confirm the web licence covers plantcircle.app · the shared-link pages (`/p`, `/c`) are served by the app’s web build, so routing between the two sites on one domain is still to set up.

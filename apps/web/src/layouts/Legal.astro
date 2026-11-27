@@ -1,0 +1,93 @@
+---
+import Base from './Base.astro';
+interface Props {
+  title: string;
+  description: string;
+  updated: string;
+}
+const { title, description, updated } = Astro.props;
+---
+<Base title={title} description={description}>
+  <header class="page-head legal-head">
+    <div class="wrap">
+      <h1 class="display">{title}</h1>
+      <p class="small updated">Last updated {updated}</p>
+    </div>
+  </header>
+  <section class="legal-body">
+    <div class="wrap legal-grid">
+      <aside class="legal-nav" aria-label="Legal pages">
+        <ul role="list">
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/community-guidelines">Community guidelines</a></li>
+          <li><a href="/imprint">Imprint</a></li>
+        </ul>
+      </aside>
+      <article class="prose">
+        <p class="notice">This is a draft for review. It will be replaced by the final text, checked by a lawyer, before PlantCircle launches.</p>
+        <slot />
+      </article>
+    </div>
+  </section>
+</Base>
+<script>
+  const here = location.pathname.replace(/\.html$/, '');
+  document.querySelectorAll<HTMLAnchorElement>('.legal-nav a').forEach((a) => {
+    if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page');
+  });
+</script>
+<style>
+  .legal-head .display {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    max-width: 16ch;
+  }
+  .updated {
+    margin-top: 1.25rem;
+  }
+  .legal-body {
+    padding-bottom: var(--section);
+  }
+  .legal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .legal-nav {
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+  }
+  .legal-nav ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legal-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .legal-nav a:hover,
+  .legal-nav a[aria-current='page'] {
+    color: var(--green-text);
+  }
+  @media (max-width: 860px) {
+    .legal-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .legal-nav {
+      position: static;
+    }
+    .legal-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.25rem;
+    }
+  }
+</style>

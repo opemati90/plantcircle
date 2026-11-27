@@ -1,0 +1,21 @@
+---
+/** A Phosphor Light icon, inlined. Decorative unless a label is given. */
+const icons = import.meta.glob<string>(
+  '../../../../node_modules/@phosphor-icons/core/assets/light/*-light.svg',
+  { query: '?raw', import: 'default', eager: true },
+);
+interface Props {
+  name: string;
+  size?: number;
+  label?: string;
+  class?: string;
+}
+const { name, size = 20, label, class: cls } = Astro.props;
+const key = Object.keys(icons).find((k) => k.endsWith(`/${name}-light.svg`));
+if (!key) throw new Error(`Unknown icon: ${name}`);
+const svg = icons[key]!.replace(
+  '<svg ',
+  `<svg width="${size}" height="${size}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'} ${cls ? `class="${cls}"` : ''} `,
+);
+---
+<Fragment set:html={svg} />

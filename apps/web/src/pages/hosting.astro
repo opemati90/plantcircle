@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Phone from '../components/Phone.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const path = [
+  {
+    title: 'Share three dishes',
+    text: 'Post three things you cooked in your Circle. That’s how people get to know your food.',
+  },
+  {
+    title: 'Host online first',
+    text: 'Run a cook-along from your own kitchen. Everyone cooks the same recipe at the same time.',
+  },
+  {
+    title: 'Open your door',
+    text: 'In-person cooking nights and potlucks open two weeks after you join.',
+  },
+];
+
+const tools = [
+  { icon: 'users-three', title: 'Spots and a waitlist', text: 'Set how many people fit. When someone drops out, the next person is offered the spot.' },
+  { icon: 'lock-simple', title: 'Your address, your timing', text: 'Guests see the area first. The exact address goes only to confirmed guests, when you choose.' },
+  { icon: 'chat-circle', title: 'Reminders and a group chat', text: 'Guests get a reminder before the day, and everyone can talk in one place.' },
+  { icon: 'link', title: 'One link to share', text: 'Send your Plan anywhere. People can read it in a browser before they sign up.' },
+];
+---
+<Base title="Host cooking nights and vegan potlucks" description="Host cooking nights, potlucks and online cook-alongs. Spots, waitlists, reminders and a private address, handled for you.">
+  <PageHead
+    title="Host a table."
+    accent="Skip the admin."
+    lead="Cooking nights, potlucks and online cook-alongs. You bring the food and the people. The app handles the head-count."
+  />
+
+  <section class="photo-band" aria-hidden="true">
+    <div class="wrap">
+      <div class="frame" data-reveal>
+        <div class="frame-core band-core">
+          <img src="/images/photos/pasta-making.webp" width="1024" height="683" alt="" loading="eager" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="path-title">
+    <div class="wrap">
+      <h2 class="h2 path-title" id="path-title" data-reveal>How you start hosting.</h2>
+      <ol class="path" role="list">
+        {path.map((p, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <span class="path-num" aria-hidden="true">{i + 1}</span>
+            <h3 class="h3">{p.title}</h3>
+            <p class="small">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tools-section" aria-labelledby="tools-title">
+    <div class="wrap tools-grid">
+      <div class="tools-copy">
+        <div class="tools-sticky">
+          <h2 class="h2" id="tools-title" data-reveal>What the app does <em class="accent">for you.</em></h2>
+          <div class="tools-phone" data-reveal style="--d:1">
+            <Phone screen="plan-joined" alt="A cooking night as guests see it: date, area, who’s going and the host" width="clamp(220px, 20vw, 280px)" />
+          </div>
+        </div>
+      </div>
+      <ul class="tools" role="list">
+        {tools.map((t, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <span class="tool-icon"><Icon name={t.icon} size={26} /></span>
+            <h3 class="h3">{t.title}</h3>
+            <p class="body">{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section circle-hosts" aria-labelledby="circle-hosts-title">
+    <div class="wrap ch-grid">
+      <h2 class="h2" id="circle-hosts-title" data-reveal>Running a Circle?</h2>
+      <div class="ch-copy" data-reveal style="--d:1">
+        <p class="lead">Circle hosts set the weekly theme and keep the feed friendly.</p>
+        <p class="body">You can remove posts and comments that break the rules. Anything more serious goes to our team: report it in two taps and a real person reviews it.</p>
+        <a href="/community-guidelines" class="link-arrow">Community guidelines <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Your first cooking night starts with one dish." text="Join a Circle, share what you cook, and host when you’re ready. It’s free." />
+</Base>
+
+<style>
+  .band-core {
+    aspect-ratio: 21 / 9;
+  }
+  .path-title {
+    max-width: 12ch;
+  }
+  .path {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding: 0;
+    list-style: none;
+  }
+  .path li {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+  }
+  .path li:nth-child(2) {
+    margin-top: clamp(0rem, 4vw, 3.5rem);
+  }
+  .path li:nth-child(3) {
+    margin-top: clamp(0rem, 8vw, 7rem);
+  }
+  .path-num {
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: var(--green-text);
+  }
+  .path .small {
+    color: var(--ink-2);
+    max-width: 30ch;
+  }
+
+  .tools-section {
+    background: var(--bg-deep);
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .tools-sticky {
+    position: sticky;
+    top: 8rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .tools-sticky .h2 {
+    max-width: 10ch;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+    align-content: start;
+  }
+  .tools li {
+    display: grid;
+    align-content: start;
+    gap: 0.875rem;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .tools li:nth-child(even) {
+    transform: translateY(2.5rem);
+  }
+  .tool-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--green-text);
+  }
+
+  .ch-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-top: 2rem;
+  }
+  .ch-copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .ch-copy .lead {
+    max-width: 30ch;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .band-core {
+      aspect-ratio: 4 / 3;
+    }
+    .path,
+    .tools-grid,
+    .ch-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .path li:nth-child(n) {
+      margin-top: 0;
+    }
+    .tools-sticky {
+      position: static;
+    }
+    .tools-phone {
+      justify-self: center;
+    }
+  }
+  @media (max-width: 640px) {
+    .tools {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tools li:nth-child(even) {
+      transform: none;
+    }
+  }
+</style>

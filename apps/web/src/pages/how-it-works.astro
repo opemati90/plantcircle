@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Feature from '../components/Feature.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const rhythm = [
+  { when: 'Monday', what: 'A new theme', text: 'Your Circle’s theme for the week appears on your home screen.' },
+  { when: 'Any day', what: 'Cook and share', text: 'Make it your way, then post a photo and a line.' },
+  { when: 'All week', what: 'Trade ideas', text: 'Comment, say yum, ask how. Plan a cooking night if people are keen.' },
+  { when: 'Sunday', what: 'The week closes', text: 'Everything you shared stays in the Circle. A new theme comes Monday.' },
+];
+---
+<Base title="How it works: a weekly plant-based cooking club" description="Join a Circle, cook one theme a week at home, share what you made, and meet up for cooking nights and potlucks.">
+  <PageHead
+    title="A cook club that fits"
+    accent="into a normal week."
+    lead="Join a Circle near you or online. Cook one theme a week at home. Meet up when you feel like it."
+  />
+
+  <Feature
+    title="Join a Circle"
+    accent="near you."
+    screen="circle-week"
+    alt="A Circle page with members, the chat and this week’s challenge"
+  >
+    <p class="body">A Circle is a small group of people who cook. Some meet in a neighbourhood, some only online.</p>
+    <ul>
+      <li><strong>Open, by request, or invite-only.</strong> Each Circle decides who can join.</li>
+      <li><strong>A group chat</strong> for quick questions and plans.</li>
+      <li><strong>No Circle nearby?</strong> Start your own and invite friends with a link.</li>
+    </ul>
+  </Feature>
+
+  <Feature
+    title="Cook the theme,"
+    accent="share the plate."
+    screen="composer"
+    alt="Sharing a sheet-pan roast with a caption"
+    flip
+  >
+    <p class="body">Each week your Circle cooks one idea. Any skill level, any day, any kitchen.</p>
+    <ul>
+      <li><strong>A photo and a line</strong> is all a post needs.</li>
+      <li><strong>Tips, questions and finds nearby</strong> are welcome too, with or without a photo.</li>
+      <li><strong>Only your Circle</strong> sees what you share.</li>
+    </ul>
+  </Feature>
+
+  <section class="section rhythm" aria-labelledby="rhythm-title">
+    <div class="wrap">
+      <h2 class="h2" id="rhythm-title" data-reveal>How a week runs.</h2>
+      <ol class="track" role="list">
+        {rhythm.map((r, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <p class="when">{r.when}</p>
+            <h3 class="h3">{r.what}</h3>
+            <p class="small">{r.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Feature
+    title="Cook together"
+    accent="in person."
+    screen="plan-joined"
+    alt="A cooking night with the date, area, guests and host"
+  >
+    <p class="body">Cooking nights, potlucks and online cook-alongs are called Plans. Hosts are members like you.</p>
+    <ul>
+      <li><strong>Join in one tap</strong> and see who else is going.</li>
+      <li><strong>The exact address</strong> reaches confirmed guests before the day, never a public page.</li>
+      <li><strong>Full?</strong> Join the waitlist. When a spot opens, it’s offered to you.</li>
+      <li><strong>Reminders and a group chat</strong> keep everyone on the same page.</li>
+    </ul>
+  </Feature>
+
+  <Feature
+    id="invite"
+    title="Bring a friend"
+    accent="with one link."
+    screen="invite"
+    alt="An invite page for a Circle"
+    flip
+  >
+    <p class="body">Share a Circle or a Plan from the app. Your friend opens it in any browser.</p>
+    <ul>
+      <li><strong>They can look around first</strong>: the Circle, this week’s theme, the next Plan.</li>
+      <li><strong>Joining takes a minute</strong> with a free account.</li>
+      <li><strong>No pressure</strong> to join a Circle straight away.</li>
+    </ul>
+  </Feature>
+
+  <div class="spacer"></div>
+  <CtaBand />
+</Base>
+
+<style>
+  .rhythm {
+    margin-block: clamp(2rem, 5vw, 4rem);
+    background: var(--bg-deep);
+  }
+  .rhythm .h2 {
+    max-width: 12ch;
+  }
+  .track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  .track li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.75rem 2rem 0 0;
+    border-top: 1.5px solid var(--line-strong);
+    position: relative;
+  }
+  .track li::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--green);
+  }
+  .when {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--green-text);
+  }
+  .track .small {
+    color: var(--ink-2);
+    max-width: 28ch;
+  }
+  .spacer {
+    height: clamp(3rem, 6vw, 5rem);
+  }
+  @media (max-width: 900px) {
+    .track {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border-left: 1.5px solid var(--line-strong);
+      margin-left: 4px;
+    }
+    .track li {
+      border-top: 0;
+      padding: 0 0 2.5rem 1.75rem;
+    }
+    .track li::before {
+      top: 0.4rem;
+      left: -5.5px;
+    }
+  }
+</style>

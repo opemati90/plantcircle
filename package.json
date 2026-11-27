@@ -13,7 +13,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
-    "e2e": "maestro test apps/mobile/e2e/maestro"
+    "e2e": "maestro test apps/mobile/e2e/maestro",
+    "site": "pnpm --filter @plantcircle/web dev",
+    "site:build": "pnpm --filter @plantcircle/web build"
   },
   "devDependencies": {
     "prettier": "3.10.0",

@@ -1,0 +1,83 @@
+---
+import Button from './Button.astro';
+import Phone from './Phone.astro';
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Start cooking with people near you.',
+  text = 'Free to join. Pick a Circle, cook this week’s theme, and come to a cooking night when you’re ready.',
+} = Astro.props;
+---
+<section class="cta-wrap" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta" data-reveal>
+      <div class="cta-copy">
+        <h2 class="h2" id="cta-title">{title}</h2>
+        <p class="cta-text">{text}</p>
+        <div class="cta-action">
+          <Button href="/download">Get the app</Button>
+        </div>
+      </div>
+      <div class="cta-phone" aria-hidden="true">
+        <Phone screen="feed" alt="" width="clamp(220px, 22vw, 300px)" />
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-wrap {
+    padding-bottom: var(--section);
+  }
+  .cta {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    min-height: clamp(28rem, 40vw, 34rem);
+    overflow: hidden;
+    border-radius: 28px;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgb(134 209 163 / 0.22), transparent 60%),
+      #0f3a24;
+    color: #f4f8f5;
+    isolation: isolate;
+  }
+  .cta-copy {
+    align-self: center;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 36rem;
+    padding: clamp(2.5rem, 6vw, 5rem);
+  }
+  .cta-text {
+    color: rgb(244 248 245 / 0.84);
+    font-size: 1.1875rem;
+    max-width: 38ch;
+  }
+  .cta-action {
+    margin-top: 0.5rem;
+    --green: #f4f8f5;
+    --green-hover: #ffffff;
+    --on-green: #0f3a24;
+  }
+  .cta-action :global(.btn-knob) {
+    background: rgb(15 58 36 / 0.1);
+  }
+  .cta-phone {
+    position: relative;
+    align-self: end;
+    justify-self: center;
+    margin-bottom: -9rem;
+    transform: rotate(-4deg);
+  }
+  @media (max-width: 860px) {
+    .cta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cta-phone {
+      margin-bottom: -14rem;
+      margin-top: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base title="About us" description="Why we started PlantCircle: cooking is better with people, and plant-based cooking is easier when you learn from your neighbours.">
+  <PageHead
+    title="Cooking is better"
+    accent="with people."
+    lead="PlantCircle started with a simple observation: people want to eat more plants, but cooking alone gets old fast."
+  />
+
+  <section class="about-photo" aria-hidden="true">
+    <div class="wrap">
+      <div class="frame" data-reveal>
+        <div class="frame-core about-core">
+          <img src="/images/photos/cooking-together.webp" srcset="/images/photos/cooking-together-1000.webp 1000w, /images/photos/cooking-together.webp 2000w" sizes="100vw" width="2000" height="1333" alt="" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap story">
+      <h2 class="h2" data-reveal>Why we built it.</h2>
+      <div class="story-text" data-reveal style="--d:1">
+        <p class="lead">Food communities already exist. They live in group chats, spreadsheets and payment links, and the people who run them spend more time on admin than at the stove.</p>
+        <p class="body">We wanted something calmer. A small group near you. One idea to cook each week, so there’s always a reason to try something new. A place to see what your neighbours made and ask how. And, when you’re ready, a table to sit at together.</p>
+        <p class="body">PlantCircle is mostly plant-based because that’s where people tell us they want help: new ingredients, new habits, new ideas for a Tuesday night. Every diet is welcome at the table.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section beliefs-section">
+    <div class="wrap">
+      <h2 class="h2 beliefs-title" data-reveal>What we hold to.</h2>
+      <dl class="beliefs">
+        <div data-reveal>
+          <dt class="h3">Built for anywhere.</dt>
+          <dd class="body">No city, country or language is hard-coded. A Circle can start wherever a few people want one.</dd>
+        </div>
+        <div data-reveal style="--d:1">
+          <dt class="h3">Accessible by default.</dt>
+          <dd class="body">High contrast, large text and screen readers are supported from day one, not added later.</dd>
+        </div>
+        <div data-reveal style="--d:2">
+          <dt class="h3">Privacy first.</dt>
+          <dd class="body">We collect as little as we can. Analytics only with your yes. No ads built on what you eat.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .about-core {
+    aspect-ratio: 21 / 9;
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .story .h2 {
+    max-width: 8ch;
+  }
+  .story-text {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .story-text .lead {
+    max-width: 38ch;
+    color: var(--ink);
+  }
+  .beliefs-section {
+    background: var(--bg-deep);
+  }
+  .beliefs-title {
+    max-width: 10ch;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .beliefs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+    margin: 0;
+  }
+  .beliefs div {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1.5px solid var(--green);
+  }
+  .beliefs dd {
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .about-core {
+      aspect-ratio: 4 / 3;
+    }
+    .story,
+    .beliefs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

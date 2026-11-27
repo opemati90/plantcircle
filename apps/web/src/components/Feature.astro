@@ -1,0 +1,88 @@
+---
+/** A text-and-phone row used on inner pages. `flip` puts the phone first. */
+import Phone from './Phone.astro';
+interface Props {
+  id?: string;
+  title: string;
+  accent?: string;
+  screen: string;
+  alt: string;
+  flip?: boolean;
+}
+const { id, title, accent, screen, alt, flip = false } = Astro.props;
+---
+<section class:list={['feature', flip && 'is-flip']} id={id}>
+  <div class="wrap feature-grid">
+    <div class="feature-copy" data-reveal>
+      <h2 class="h2">{title}{accent && <> <em class="accent">{accent}</em></>}</h2>
+      <slot />
+    </div>
+    <div class="feature-stage" data-reveal style="--d:1">
+      <Phone screen={screen} alt={alt} width="clamp(230px, 22vw, 310px)" />
+    </div>
+  </div>
+</section>
+<style>
+  .feature {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .is-flip .feature-stage {
+    order: -1;
+  }
+  .feature-copy {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .feature-copy .h2 {
+    max-width: 12ch;
+  }
+  .feature-copy :global(ul) {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+  .feature-copy :global(li) {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .feature-copy :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.875rem;
+    height: 1.5px;
+    background: var(--green);
+  }
+  .feature-copy :global(li strong) {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .feature-stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+    border-radius: 28px;
+    background: var(--bg-deep);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  @media (max-width: 900px) {
+    .feature-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .is-flip .feature-stage {
+      order: 0;
+    }
+  }
+</style>

@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const pillars = [
+  {
+    icon: 'flag',
+    title: 'Report or block in two taps',
+    text: 'On every person, post, comment, message and Plan. Once you block someone, you stop seeing each other.',
+  },
+  {
+    icon: 'user-circle-check',
+    title: 'A real person reviews every report',
+    text: 'Our team looks at each one, can remove content or pause an account, and keeps a record of every decision.',
+  },
+  {
+    icon: 'map-pin',
+    title: 'No exact location, ever',
+    text: 'You choose your city or area. Hosts’ addresses go only to confirmed guests, before the day.',
+  },
+  {
+    icon: 'eye-slash',
+    title: 'Private by default',
+    text: 'Posts stay inside the Circle. Your diet is optional, private, and never used for analytics or ads.',
+  },
+];
+
+const tips = [
+  'Meet hosts you don’t know at their Plan, not somewhere else first.',
+  'Tell a friend where you’re going and when you’ll be back.',
+  'Mention allergies to the host before the day. Ask what’s in a dish if you’re not sure.',
+  'If something feels wrong, leave. Then report it in the app.',
+];
+---
+<Base title="Safety at cooking nights and potlucks" description="How PlantCircle keeps Circles and cooking nights safe: reports reviewed by people, private addresses, no location tracking.">
+  <PageHead
+    title="Safe to show up."
+    accent="Safe to say no."
+    lead="Cooking nights happen in people’s homes. Here’s what we built so everyone can relax and enjoy the food."
+  />
+
+  <section class="section-tight" aria-label="How PlantCircle keeps you safe">
+    <div class="wrap">
+      <ul class="pillars" role="list">
+        {pillars.map((p, i) => (
+          <li data-reveal style={`--d:${i % 2}`}>
+            <Icon name={p.icon} size={30} />
+            <div>
+              <h2 class="h3">{p.title}</h2>
+              <p class="body">{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tips-section" aria-labelledby="tips-title">
+    <div class="wrap tips-grid">
+      <div data-reveal>
+        <h2 class="h2" id="tips-title">Before you <em class="accent">go.</em></h2>
+        <p class="lead">A few habits that make meeting new people easy.</p>
+      </div>
+      <ol class="tips" role="list">
+        {tips.map((t, i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <Icon name="check-circle" size={26} />
+            <p>{t}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="urgent-title">
+    <div class="wrap">
+      <div class="urgent" data-reveal>
+        <h2 class="h3" id="urgent-title">In an emergency, call your local emergency number first.</h2>
+        <p class="body">That’s 112 anywhere in the EU. Then let us know in the app, or email <a href="mailto:safety@plantcircle.app">safety@plantcircle.app</a>.</p>
+      </div>
+      <p class="more" data-reveal>
+        Read the <a href="/community-guidelines">community guidelines</a> and our <a href="/privacy">privacy notice</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .section-tight {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .pillars li {
+    display: grid;
+    gap: 3rem;
+    align-content: space-between;
+    min-height: 17rem;
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .pillars li:first-child {
+    background: var(--green);
+    color: var(--on-green);
+    box-shadow: none;
+  }
+  .pillars li:first-child .body {
+    color: color-mix(in srgb, var(--on-green) 86%, transparent);
+  }
+  .pillars li:not(:first-child) :global(svg) {
+    color: var(--green-text);
+  }
+  .pillars .body {
+    margin-top: 0.75rem;
+  }
+  .tips-section {
+    background: var(--bg-deep);
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .tips-grid .lead {
+    margin-top: 1.5rem;
+  }
+  .tips {
+    display: grid;
+    padding: 0;
+    list-style: none;
+  }
+  .tips li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+  }
+  .tips li + li {
+    border-top: 1px solid var(--line);
+  }
+  .tips :global(svg) {
+    color: var(--green-text);
+    margin-top: 0.1rem;
+  }
+  .urgent {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: 28px;
+    background: var(--tint);
+  }
+  .urgent .h3 {
+    max-width: 24ch;
+  }
+  .urgent a,
+  .more a {
+    color: var(--green-text);
+    text-underline-offset: 3px;
+  }
+  .more {
+    margin-top: 2rem;
+    color: var(--ink-2);
+  }
+  @media (max-width: 860px) {
+    .pillars,
+    .tips-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pillars li {
+      min-height: 0;
+    }
+  }
+</style>

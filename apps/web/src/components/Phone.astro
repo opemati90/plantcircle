@@ -1,0 +1,22 @@
+---
+/** A real app screen (from the store capture) in a device bezel. */
+interface Props {
+  screen: string;
+  alt: string;
+  width?: number | string;
+  eager?: boolean;
+  class?: string;
+}
+const { screen, alt, width = 300, eager = false, class: cls } = Astro.props;
+---
+<div class:list={['phone', cls]} style={`--phone-w:${typeof width === 'number' ? `${width}px` : width}`}>
+  <img
+    src={`/images/screens/${screen}.webp`}
+    alt={alt}
+    width="660"
+    height="1430"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+</div>

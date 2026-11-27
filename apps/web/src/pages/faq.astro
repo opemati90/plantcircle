@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FaqList from '../components/FaqList.astro';
+import { faqGroups } from '../data/faq';
+import { site } from '../data/site';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGroups.flatMap((g) =>
+    g.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+  ),
+};
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<Base jsonLd={[faqLd]} title="FAQ: cook club, potlucks, hosting and privacy" description="Answers about PlantCircle: Circles, the weekly theme, cooking nights, hosting, privacy and your account.">
+  <PageHead title="Questions," accent="answered." />
+
+  <section class="faq-page">
+    <div class="wrap faq-layout">
+      <nav class="faq-nav" aria-label="FAQ topics">
+        <ul role="list">
+          {faqGroups.map((g) => (
+            <li><a href={`#${slug(g.title)}`}>{g.title}</a></li>
+          ))}
+        </ul>
+        <p class="small ask">
+          Still stuck? <a href={`mailto:${site.email}`}>Email us</a>.
+        </p>
+      </nav>
+      <div class="faq-groups">
+        {faqGroups.map((g) => (
+          <section id={slug(g.title)} aria-labelledby={`${slug(g.title)}-h`} data-reveal>
+            <h2 class="h3" id={`${slug(g.title)}-h`}>{g.title}</h2>
+            <FaqList items={g.items} />
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq-page {
+    padding-bottom: var(--section);
+  }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .faq-nav {
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+  }
+  .faq-nav ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .faq-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 200ms var(--ease);
+  }
+  .faq-nav a:hover {
+    color: var(--ink);
+  }
+  .ask {
+    margin-top: 2rem;
+  }
+  .ask a {
+    color: var(--green-text);
+    text-underline-offset: 3px;
+  }
+  .faq-groups {
+    display: grid;
+    gap: clamp(3.5rem, 7vw, 6rem);
+  }
+  .faq-groups .h3 {
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 860px) {
+    .faq-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .faq-nav {
+      position: static;
+    }
+    .faq-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .faq-nav a {
+      padding: 0 1rem;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1px var(--line-strong);
+      font-size: 0.9375rem;
+    }
+  }
+</style>

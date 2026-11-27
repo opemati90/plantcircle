@@ -1,0 +1,723 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Phone from '../components/Phone.astro';
+import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqGroups } from '../data/faq';
+
+const week = [
+  {
+    title: 'The theme lands',
+    text: 'Your Circle picks one idea for the week, like “Leftovers made new”. Simple enough for a Tuesday.',
+    screen: 'circle-week',
+    alt: 'A Circle’s Posts tab showing this week’s challenge, Leftovers made new',
+  },
+  {
+    title: 'You cook it, any day',
+    text: 'Snap a photo, add a line, and share it with your Circle. It counts for the week until Sunday.',
+    screen: 'composer',
+    alt: 'Sharing a sheet-pan roast with the Circle',
+  },
+  {
+    title: 'Everyone gets ideas',
+    text: 'See what the others made. Say yum, leave a comment, or ask the cook how they did it.',
+    screen: 'feed',
+    alt: 'The Circle feed with a mushroom pasta post, yums and comments',
+  },
+];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'PlantCircle',
+    url: 'https://plantcircle.app/',
+    publisher: { '@id': 'https://plantcircle.app/#org' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'PlantCircle',
+    operatingSystem: 'iOS, Android',
+    applicationCategory: 'LifestyleApplication',
+    description:
+      'A weekly cook club for plant-based food: join a Circle near you, cook one theme a week, share what you made, and meet up at cooking nights and potlucks.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@id': 'https://plantcircle.app/#org' },
+  },
+];
+const faqPreview = [faqGroups[0]!.items[0]!, faqGroups[0]!.items[2]!, faqGroups[1]!.items[1]!, faqGroups[2]!.items[1]!];
+---
+<Base jsonLd={ld}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="display" data-reveal>Find your people. <em class="accent">Cook together.</em></h1>
+        <p class="lead" data-reveal style="--d:1">
+          A weekly cook club for plant-based food. Join a Circle near you, cook one theme a week, then share a table.
+        </p>
+        <div class="hero-actions" data-reveal style="--d:2">
+          <Button href="/download">Get the app</Button>
+          <Button href="/how-it-works" variant="quiet" icon={false}>How it works</Button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame hero-frame">
+          <div class="frame-core">
+            <img
+              src="/images/photos/cooking-together.webp"
+              srcset="/images/photos/cooking-together-1000.webp 1000w, /images/photos/cooking-together.webp 2000w"
+              sizes="(max-width: 960px) 100vw, 55vw"
+              alt="Two plates, glasses of wine and flowers on a table set for dinner"
+              width="2000"
+              height="1333"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+        <Phone
+          screen="this-week"
+          alt="The PlantCircle home screen: this week’s theme, your next cooking night and what your Circle cooked"
+          width="clamp(190px, 19vw, 280px)"
+          eager
+          class="hero-phone"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- The week, told on scroll -->
+  <section class="section week" aria-labelledby="week-title">
+    <div class="wrap week-grid">
+      <div class="week-copy">
+        <div class="week-sticky">
+          <p class="label">Every week</p>
+          <h2 class="h2" id="week-title">One theme. <em class="accent">Everyone cooks.</em></h2>
+          <ol class="week-steps" role="list">
+            {week.map((step, i) => (
+              <li class="week-step" data-step={i} data-active={i === 0 ? 'true' : undefined}>
+                <h3 class="h4">{step.title}</h3>
+                <p class="small">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <div class="week-phones">
+        {week.map((step, i) => (
+          <div class="week-panel" data-panel={i}>
+            <div class="week-panel-text">
+              <h3 class="h4">{step.title}</h3>
+              <p class="small">{step.text}</p>
+            </div>
+            <Phone screen={step.screen} alt={step.alt} width="clamp(250px, 24vw, 330px)" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- In person -->
+  <section class="section together" aria-labelledby="together-title">
+    <div class="wrap">
+      <div class="together-media" data-reveal>
+        <div class="frame together-frame">
+          <div class="frame-core">
+            <img
+              src="/images/photos/pasta-making.webp"
+              alt="Fresh pasta sheets coming out of a pasta machine"
+              width="1024"
+              height="683"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <Phone
+          screen="plan-joined"
+          alt="A cooking night called Fresh Pasta Night, with the date, area, who’s going and a verified host"
+          width="clamp(200px, 20vw, 290px)"
+          class="together-phone"
+        />
+      </div>
+      <div class="together-grid">
+        <h2 class="h2" id="together-title" data-reveal>Then cook together, <em class="accent">in person.</em></h2>
+        <ul class="facts" role="list">
+          <li data-reveal style="--d:1">
+            <Icon name="users-three" size={28} />
+            <div>
+              <h3 class="h4">Cooking nights and potlucks</h3>
+              <p class="small">Join in one tap and see who else is going.</p>
+            </div>
+          </li>
+          <li data-reveal style="--d:2">
+            <Icon name="map-pin" size={28} />
+            <div>
+              <h3 class="h4">The address comes before the day</h3>
+              <p class="small">Only confirmed guests get it, when the host decides.</p>
+            </div>
+          </li>
+          <li data-reveal style="--d:3">
+            <Icon name="clock" size={28} />
+            <div>
+              <h3 class="h4">Full? There’s a waitlist</h3>
+              <p class="small">When a spot opens, it’s offered to the next person.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inside a Circle -->
+  <section class="section circle" aria-labelledby="circle-title">
+    <div class="wrap">
+      <h2 class="h2 circle-title" id="circle-title" data-reveal>A small group that actually cooks.</h2>
+      <div class="bento">
+        <article class="cell cell-photo" data-reveal>
+          <img
+            src="/images/photos/mushroom-pasta.webp"
+            width="1024"
+            height="683"
+            alt="Spaghetti with mushrooms and parsley"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="cell-overlay">
+            <h3 class="h3">Posts stay inside your Circle.</h3>
+            <p>Never public, never shown to strangers.</p>
+          </div>
+        </article>
+        <article class="cell cell-green" data-reveal style="--d:1">
+          <Icon name="leaf" size={32} />
+          <div>
+            <h3 class="h3">Yum it, or ask how.</h3>
+            <p>Two taps to cheer someone on, one to learn their trick.</p>
+          </div>
+        </article>
+        <article class="cell cell-plain" data-reveal style="--d:2">
+          <ul class="kinds" role="list" aria-label="Kinds of posts">
+            <li>Cooked</li>
+            <li>Tip</li>
+            <li>Question</li>
+            <li>Find nearby</li>
+          </ul>
+          <div>
+            <h3 class="h3">More than dinner photos.</h3>
+            <p>Share a tip, ask a question, or point people to a good market stall.</p>
+          </div>
+        </article>
+        <article class="cell cell-plain" data-reveal style="--d:1">
+          <Icon name="shield-check" size={32} />
+          <div>
+            <h3 class="h3">Hosts keep it kind.</h3>
+            <p>They can remove posts and comments that break the rules.</p>
+          </div>
+        </article>
+        <article class="cell cell-photo cell-wide" data-reveal style="--d:2">
+          <img
+            src="/images/photos/sheet-pan.webp"
+            srcset="/images/photos/sheet-pan-1000.webp 1000w, /images/photos/sheet-pan.webp 1400w"
+            sizes="(max-width: 960px) 100vw, 55vw"
+            width="1400"
+            height="1677"
+            alt="A sheet pan of roasted cauliflower, broccoli, carrots and potatoes"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="cell-overlay">
+            <h3 class="h3">Keep your cooking weeks going.</h3>
+            <p>Cook the theme each week and watch your run grow.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Invite -->
+  <section class="section invite" aria-labelledby="invite-title">
+    <div class="wrap invite-grid">
+      <div class="invite-copy" data-reveal>
+        <h2 class="h2" id="invite-title">Bring a friend with <em class="accent">one link.</em></h2>
+        <p class="lead">They can look around the Circle in their browser first. No app needed until they join.</p>
+        <a href="/how-it-works#invite" class="link-arrow">How inviting works <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="invite-stage" data-reveal style="--d:1">
+        <Phone
+          screen="invite"
+          alt="An invite page for the Circle Neukölln Plant Kitchen with an Open the Circle button"
+          width="clamp(230px, 23vw, 320px)"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="section principles" aria-labelledby="principles-title">
+    <div class="wrap">
+      <p class="label" data-reveal>What we promise</p>
+      <h2 class="sr-only" id="principles-title">What we promise</h2>
+      <ul class="promises" role="list">
+        <li data-reveal>
+          <p class="promise">Free to join.</p>
+          <p class="body">No subscription to cook with your Circle and no payments in the app.</p>
+        </li>
+        <li data-reveal>
+          <p class="promise">Every diet is welcome.</p>
+          <p class="body">Telling us yours is optional. If you do, it stays private and never reaches analytics or ads.</p>
+        </li>
+        <li data-reveal>
+          <p class="promise">Your location stays yours.</p>
+          <p class="body">You pick your city. We never collect where you are.</p>
+        </li>
+        <li data-reveal>
+          <p class="promise">People, not bots, review reports.</p>
+          <p class="body">Report or block anyone in two taps. Someone on our team looks at every report.</p>
+        </li>
+      </ul>
+      <a href="/safety" class="link-arrow" data-reveal>How we keep it safe <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-home" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div data-reveal>
+        <h2 class="h2" id="faq-title">Questions, answered.</h2>
+        <a href="/faq" class="link-arrow faq-more">All questions <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div data-reveal style="--d:1">
+        <FaqList items={faqPreview} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  // Highlight the step whose phone is in the middle of the viewport.
+  const steps = document.querySelectorAll<HTMLElement>('.week-step');
+  const panels = document.querySelectorAll<HTMLElement>('.week-panel');
+  if (steps.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const i = (e.target as HTMLElement).dataset.panel;
+          steps.forEach((s) => s.toggleAttribute('data-active', s.dataset.step === i));
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    panels.forEach((p) => io.observe(p));
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-top: clamp(7.5rem, 12vw, 9.5rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    min-height: min(46rem, calc(100dvh - 10rem));
+  }
+  .hero-copy {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .hero-copy .display {
+    max-width: 11ch;
+    font-size: clamp(2.75rem, 5.2vw, 5rem);
+    padding-bottom: 0.08em;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .hero-visual {
+    position: relative;
+    padding: 2.5rem 0 2.5rem clamp(5rem, 11vw, 10rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* No fade here: the hero image is the largest paint and must show at once. */
+    .hero-visual {
+      animation: hero-rise 1100ms var(--ease) both;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(24px);
+    }
+  }
+  .hero-frame .frame-core {
+    aspect-ratio: 5 / 4;
+  }
+  .hero-visual :global(.hero-phone) {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(-3deg);
+  }
+
+  /* Week */
+  .week-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .week-sticky {
+    position: sticky;
+    top: 8rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .week-sticky .h2 {
+    max-width: 10ch;
+  }
+  .week-steps {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .week-step {
+    display: grid;
+    gap: 0.375rem;
+    padding: 1.125rem 0 1.125rem 1.5rem;
+    border-left: 2px solid var(--line);
+    opacity: 0.45;
+    transition:
+      opacity 500ms var(--ease),
+      border-color 500ms var(--ease);
+  }
+  .week-step[data-active] {
+    opacity: 1;
+    border-color: var(--green);
+  }
+  .week-step .small {
+    max-width: 36ch;
+    color: var(--ink-2);
+  }
+  .week-phones {
+    display: grid;
+  }
+  .week-panel {
+    display: grid;
+    place-items: center;
+    min-height: 88vh;
+    min-height: 88dvh;
+    padding-block: 2rem;
+    border-radius: 28px;
+  }
+  .week-panel-text {
+    display: none;
+  }
+
+  /* Together */
+  .together-media {
+    position: relative;
+    padding-right: clamp(0rem, 8vw, 7rem);
+  }
+  .together-frame .frame-core {
+    aspect-ratio: 16 / 8;
+  }
+  .together-media :global(.together-phone) {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-38%);
+  }
+  .together-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(4rem, 8vw, 7rem);
+  }
+  .together-grid .h2 {
+    max-width: 11ch;
+  }
+  .facts {
+    display: grid;
+    gap: 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .facts :global(svg) {
+    color: var(--green-text);
+    margin-top: 0.125rem;
+  }
+  .facts .small {
+    margin-top: 0.375rem;
+    color: var(--ink-2);
+  }
+
+  /* Circle bento */
+  .circle {
+    background: var(--bg-deep);
+  }
+  .circle-title {
+    max-width: 14ch;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: minmax(15rem, auto);
+    gap: 1rem;
+  }
+  .cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 2.5vw, 2.25rem);
+    border-radius: 28px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .cell p {
+    margin-top: 0.625rem;
+    max-width: 34ch;
+  }
+  .cell:nth-child(1) {
+    grid-column: span 7;
+    grid-row: span 2;
+  }
+  .cell:nth-child(2) {
+    grid-column: span 5;
+  }
+  .cell:nth-child(3) {
+    grid-column: span 5;
+  }
+  .cell:nth-child(4) {
+    grid-column: span 5;
+  }
+  .cell:nth-child(5) {
+    grid-column: span 7;
+    min-height: 22rem;
+  }
+  .cell-photo {
+    justify-content: flex-end;
+    color: #f4f8f5;
+    background: #13201a;
+  }
+  .cell-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 1400ms var(--ease);
+  }
+  .cell-photo:hover img {
+    transform: scale(1.03);
+  }
+  .cell-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgb(8 16 11 / 0.82) 0%, rgb(8 16 11 / 0.35) 45%, transparent 75%);
+  }
+  .cell-overlay p {
+    color: rgb(244 248 245 / 0.86);
+  }
+  .cell-green {
+    background: var(--green);
+    color: var(--on-green);
+  }
+  .cell-green p {
+    color: color-mix(in srgb, var(--on-green) 86%, transparent);
+  }
+  .cell-plain {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .cell-plain p {
+    color: var(--ink-2);
+  }
+  .cell-plain > :global(svg) {
+    color: var(--green-text);
+  }
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .kinds li {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--bezel);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .kinds li:first-child {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: none;
+  }
+
+  /* Invite */
+  .invite-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .invite-copy {
+    display: grid;
+    gap: 1.75rem;
+    justify-items: start;
+  }
+  .invite-copy .h2 {
+    max-width: 10ch;
+  }
+  .invite-stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(2.5rem, 5vw, 4.5rem) 1.5rem;
+    border-radius: 28px;
+    background:
+      radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--green) 22%, transparent), transparent 70%),
+      var(--tint);
+  }
+
+  /* Principles */
+  .principles {
+    border-top: 1px solid var(--line);
+  }
+  .promises {
+    display: grid;
+    margin: 2rem 0 3rem;
+    padding: 0;
+    list-style: none;
+  }
+  .promises li {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1rem 3rem;
+    align-items: baseline;
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .promises li + li {
+    border-top: 1px solid var(--line);
+  }
+  .promise {
+    font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  /* FAQ */
+  .faq-home {
+    padding-top: 0;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .faq-grid .h2 {
+    max-width: 8ch;
+  }
+  .faq-more {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .week-grid,
+    .together-grid,
+    .invite-grid,
+    .faq-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-grid {
+      min-height: 0;
+    }
+    .hero-visual {
+      padding: 1.5rem 0 6rem 5.5rem;
+    }
+    .hero-visual :global(.hero-phone) {
+      --phone-w: 150px !important;
+      top: auto;
+      bottom: 0;
+      transform: rotate(-3deg);
+    }
+    .week-copy .week-steps {
+      display: none;
+    }
+    .week-sticky {
+      position: static;
+    }
+    .week-panel {
+      min-height: 0;
+      gap: 2rem;
+      padding-block: 2.5rem;
+      justify-items: start;
+    }
+    .week-panel-text {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .week-panel-text .small {
+      color: var(--ink-2);
+      max-width: 40ch;
+    }
+    .week-panel :global(.phone) {
+      justify-self: center;
+    }
+    .bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cell:nth-child(n) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .cell-photo {
+      min-height: 24rem;
+    }
+    .promises li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .together-media {
+      padding-right: 0;
+      padding-bottom: 12rem;
+    }
+    .together-frame .frame-core {
+      aspect-ratio: 4 / 3;
+    }
+    .together-media :global(.together-phone) {
+      top: auto;
+      bottom: 0;
+      right: 1rem;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Phone from '../components/Phone.astro';
+import { site } from '../data/site';
+
+const stores = [
+  { name: 'App Store', sub: 'iPhone', icon: 'apple-logo', href: site.appStore },
+  { name: 'Google Play', sub: 'Android', icon: 'google-play-logo', href: site.googlePlay },
+];
+const live = stores.some((s) => s.href);
+---
+<Base title="Get the app for iPhone and Android" description="Get PlantCircle for iPhone and Android.">
+  <section class="dl">
+    <div class="wrap dl-grid">
+      <div class="dl-copy">
+        <h1 class="display" data-reveal>Get <em class="accent">PlantCircle.</em></h1>
+        <p class="lead" data-reveal style="--d:1">
+          {live
+            ? 'Free on iPhone and Android. Join a Circle and cook this week’s theme tonight.'
+            : 'We’re putting the finishing touches on the app for iPhone and Android. It’s free when it lands.'}
+        </p>
+        <ul class="stores" role="list" data-reveal style="--d:2">
+          {stores.map((s) => (
+            <li>
+              {s.href ? (
+                <a class="store" href={s.href}>
+                  <Icon name={s.icon} size={28} />
+                  <span><span class="store-sub">{s.sub}</span>{s.name}</span>
+                </a>
+              ) : (
+                <div class="store is-soon">
+                  <Icon name={s.icon} size={28} />
+                  <span><span class="store-sub">Coming soon</span>{s.name}</span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+        {!live && (
+          <p class="small notify" data-reveal style="--d:3">
+            Want to know when it’s out, or start a Circle in your city?
+            <a href={`mailto:${site.email}?subject=PlantCircle%20launch`}>Email us</a>.
+          </p>
+        )}
+      </div>
+      <div class="dl-stage" data-reveal style="--d:1">
+        <Phone screen="this-week" alt="The PlantCircle home screen" width="clamp(240px, 24vw, 330px)" eager />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dl {
+    padding-top: clamp(8rem, 14vw, 11rem);
+    padding-bottom: var(--section);
+  }
+  .dl-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .dl-copy {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .dl-copy .display {
+    max-width: 9ch;
+  }
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .store {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-height: 4rem;
+    padding: 0.625rem 1.5rem 0.625rem 1.25rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-decoration: none;
+    transition: transform 400ms var(--ease);
+  }
+  a.store:active {
+    transform: scale(0.98);
+  }
+  .store-sub {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0.8;
+  }
+  .store.is-soon {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .store.is-soon .store-sub {
+    color: var(--green-text);
+    opacity: 1;
+  }
+  .notify a {
+    color: var(--green-text);
+    font-weight: 500;
+    text-underline-offset: 3px;
+  }
+  .dl-stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(3rem, 6vw, 5rem) 1.5rem;
+    border-radius: 28px;
+    background:
+      radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--green) 22%, transparent), transparent 70%),
+      var(--tint);
+  }
+  @media (max-width: 860px) {
+    .dl-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

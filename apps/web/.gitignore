@@ -1,0 +1,4 @@
+dist/
+.astro/
+# Licensed font files: generate locally with scripts/fonts.sh
+public/fonts/
