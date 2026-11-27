@@ -1,4 +1,6 @@
+# Hidden until launch. At launch replace with:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://plantcircle.app/sitemap.xml
 User-agent: *
-Allow: /
-
-Sitemap: https://plantcircle.app/sitemap.xml
+Disallow: /

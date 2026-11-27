@@ -21,3 +21,9 @@ PP Neue Montreal is licensed, so the font files are not in this public repo. Gen
 
 ## Deploy
 `vercel.json` sets clean URLs and cache headers. Deploy from a machine that has the fonts.
+
+## Hidden until launch
+Search engines are blocked: `vercel.json` sends `X-Robots-Tag: noindex, nofollow` on every page and
+`public/robots.txt` disallows all. At launch, remove that header entry and restore the robots
+file (the allowed version is in its comment), then redeploy and submit the sitemap in Google
+Search Console.
